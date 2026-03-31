@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Éveil d'Afrique | Forum Économie Verte - Impact & Actions</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- GSAP for advanced animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fefcf5;
+            color: #1a2f24;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e4ece4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2d6a4f;
+            border-radius: 10px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 0.8rem 2rem;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            transform: translateY(-100%);
+            transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .navbar.visible {
+            transform: translateY(0);
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Logo en cercle */
+        .logo-circle {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1e5a3c, #154f32);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+
+        .logo-circle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .logo-circle img {
+            width: 70%;
+            height: 70%;
+            object-fit: contain;
+        }
+
+        .logo span {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1b4d2e;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2c3e2f;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #2e8b57;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #2e8b57;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section avec vidéo de fond */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(15, 47, 31, 0.7), rgba(28, 88, 59, 0.75));
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 7rem 2rem 4rem;
+            color: white;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            color: #f9e45b;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            color: #f9e45b;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 1.5rem auto 2rem;
+            line-height: 1.5;
+        }
+
+        /* Contrôle du son cliquable */
+        .sound-control {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            z-index: 3;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+        }
+
+        .sound-control:hover {
+            transform: scale(1.1);
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .sound-control i {
+            font-size: 1.3rem;
+            color: white;
+        }
+
+        .btn-primary {
+            background: #f9b81b;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            color: #1a3a2a;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #ffcd4a;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Section */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #1b4d2e;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title span {
+            color: #f9b81b;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #6b8b74;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            font-size: 1rem;
+        }
+
+        /* Lieu */
+        .venue-card {
+            background: linear-gradient(135deg, #1e5a3c, #154f32);
+            border-radius: 28px;
+            padding: 2rem;
+            color: white;
+            text-align: center;
+            margin-bottom: 2rem;
+            transform-origin: center;
+        }
+
+        .venue-card i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .venue-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Vidéo Gallery - 3 vidéos seulement */
+        .video-gallery {
+            background: white;
+            border-radius: 32px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .video-card {
+            background: #fafdf8;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            cursor: pointer;
+        }
+
+        .video-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .video-preview {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            background: #1e2a22;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .video-preview video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .video-card:hover .video-preview video {
+            transform: scale(1.05);
+        }
+
+        .play-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        .play-overlay i {
+            font-size: 3.5rem;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            transition: 0.3s;
+        }
+
+        .video-card:hover .play-overlay i {
+            transform: scale(1.2);
+            color: #f9b81b;
+        }
+
+        .video-info {
+            padding: 1.2rem;
+        }
+
+        .video-info h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            color: #1a472a;
+        }
+
+        .video-info p {
+            font-size: 0.85rem;
+            color: #6c7e72;
+        }
+
+        .video-tag {
+            display: inline-block;
+            background: #e9f3e6;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #2e8b57;
+            margin-top: 0.6rem;
+        }
+
+        /* Stats */
+        .stats-section {
+            background: linear-gradient(135deg, #1b4d2e, #0f3b28);
+            border-radius: 32px;
+            padding: 2.5rem;
+            color: white;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #f9b81b;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0f2a1d;
+            color: #bdd4c4;
+            padding: 3rem 2rem 2rem;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Modal vidéo */
+        .video-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .video-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-video-container {
+            position: relative;
+            width: 90%;
+            max-width: 1000px;
+            background: black;
+            border-radius: 20px;
+            overflow: hidden;
+            transform: scale(0.9);
+            transition: transform 0.4s ease;
+        }
+
+        .video-modal.active .modal-video-container {
+            transform: scale(1);
+        }
+
+        .modal-video-container video {
+            width: 100%;
+            max-height: 70vh;
+            display: block;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            background: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        .close-modal:hover {
+            background: #f9b81b;
+            transform: rotate(90deg);
+        }
+
+        @media (max-width: 1024px) {
+            .video-grid, .stats-section {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 65px;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 1.5rem;
+                gap: 1rem;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-section {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+                padding: 1.5rem;
+            }
+            .modal-video-container video {
+                max-height: 50vh;
+            }
+            .sound-control {
+                bottom: 15px;
+                right: 15px;
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <div class="logo-circle">
+                <img src="logo.PNG" alt="Logo Éveil d'Afrique" id="navLogo">
+            </div>
+            <span>ÉVEIL D'AFRIQUE</span>
+        </div>
+        <div class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#videos">Nos Vidéos</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero Section avec vidéo de fond -->
+<section id="accueil" class="hero">
+    <!-- PAS d'attribut muted dans la balise video ! -->
+    <video class="hero-video" id="heroVideo" autoplay loop playsinline>
+        <source src="videos/WhatsApp%20Video%202026-03-31%20at%2011.57.37.mp4" type="video/mp4">
+        Votre navigateur ne supporte pas la lecture vidéo.
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <div class="hero-badge">
+            <i class="fas fa-calendar-alt"></i> 03 Avril 2026 · Brazzaville
+        </div>
+        <h1>Forum <span>Économie Verte</span><br>Création d'emploi & richesse</h1>
+        <p>L'ONG Éveil d'Afrique organise la 4ème édition du Forum Économie Verte. Une opportunité unique pour les jeunes congolais de s'engager dans les métiers du futur.</p>
+        <div>
+            <a href="#videos" class="btn-primary">
+                <i class="fas fa-play-circle"></i> Découvrir nos actions
+            </a>
+        </div>
+    </div>
+    <!-- Bouton de contrôle du son cliquable -->
+    <div class="sound-control" id="soundControl">
+        <i class="fas fa-volume-mute" id="soundIcon"></i>
+    </div>
+</section>
+
+<!-- Lieu de l'événement -->
+<section class="section">
+    <div class="venue-card">
+        <i class="fas fa-hotel"></i>
+        <h3>Hôtel Hilton Brazzaville</h3>
+        <p><i class="fas fa-location-dot"></i> Tours Jeunelles, 3ème étage · Brazzaville, République du Congo</p>
+        <p style="margin-top: 0.8rem;"><i class="fas fa-clock"></i> 9h00 - 18h00 (WAT)</p>
+    </div>
+</section>
+
+<!-- Section Vidéos : 3 vidéos seulement -->
+<section id="videos" class="section">
+    <h2 class="section-title">Nos <span>actions en images</span></h2>
+    <p class="section-subtitle">Forums, colloques passés et descente du Président dans les villages du Congo</p>
+    <div class="video-gallery">
+        <div class="video-grid" id="videoGrid">
+            <!-- Les 3 vidéos seront injectées dynamiquement -->
+        </div>
+    </div>
+</section>
+
+<!-- Chiffres clés -->
+<section class="section">
+    <div class="stats-section">
+        <div class="stat-item"><div class="stat-number">+35%</div><div>croissance des emplois verts</div></div>
+        <div class="stat-item"><div class="stat-number">500+</div><div>jeunes formés chaque année</div></div>
+        <div class="stat-item"><div class="stat-number">10+</div><div>villages partenaires</div></div>
+        <div class="stat-item"><div class="stat-number">4</div><div>éditions du forum</div></div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer id="contact" class="footer">
+    <div class="footer-content">
+        <div>
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;">
+                <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #2e8b57, #1e5a3c); display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                    <img src="logo.PNG" alt="Logo" style="width: 70%; height: 70%; object-fit: contain;" id="footerLogo">
+                </div>
+                <h3 style="color: white;">Éveil d'Afrique</h3>
+            </div>
+            <p>ONG dédiée à l'autonomisation des jeunes et au développement durable en République du Congo.</p>
+        </div>
+        <div>
+            <h3 style="color: white;">Contact</h3>
+            <p><i class="fas fa-phone"></i> +242 05 </p>
+            <p><i class="fas fa-envelope"></i> contact@eveilafrique.cg</p>
+            <p><i class="fas fa-map-marker-alt"></i> Brazzaville, République du Congo</p>
+        </div>
+        <div>
+            <h3 style="color: white;">Suivez-nous</h3>
+            <div style="display: flex; gap: 1rem; margin-top: 0.5rem; font-size: 1.3rem;">
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-twitter"></i>
+                <i class="fab fa-linkedin"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-youtube"></i>
+            </div>
+            <p style="margin-top: 1rem;"><i class="fas fa-seedling"></i> Ensemble pour un Congo vert et prospère</p>
+        </div>
+    </div>
+    <div style="text-align: center; padding-top: 2rem; margin-top: 1.5rem; border-top: 1px solid #2a4a38;">
+        <p>© 2026 Éveil d'Afrique · Forum Économie Verte · Brazzaville, Congo</p>
+    </div>
+</footer>
+
+<!-- Modal vidéo -->
+<div id="videoModal" class="video-modal">
+    <div class="modal-video-container">
+        <button class="close-modal" id="closeModal"><i class="fas fa-times"></i></button>
+        <video id="modalVideo" controls></video>
+    </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true });
+
+    // GSAP Animations
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Gestion du logo - Fonction pour gérer l'erreur de chargement
+    function handleLogoError(imgElement) {
+        if (imgElement) {
+            imgElement.style.display = 'none';
+            const parent = imgElement.parentElement;
+            if (parent && !parent.querySelector('.fallback-icon')) {
+                const fallbackIcon = document.createElement('i');
+                fallbackIcon.className = 'fas fa-leaf';
+                fallbackIcon.style.fontSize = '24px';
+                fallbackIcon.style.color = 'white';
+                fallbackIcon.classList.add('fallback-icon');
+                parent.appendChild(fallbackIcon);
+            }
+        }
+    }
+
+    // Gestion des logos
+    const navLogo = document.getElementById('navLogo');
+    const footerLogo = document.getElementById('footerLogo');
+    
+    if (navLogo) {
+        navLogo.onerror = () => handleLogoError(navLogo);
+    }
+    if (footerLogo) {
+        footerLogo.onerror = () => handleLogoError(footerLogo);
+    }
+
+    // Gestion de la vidéo de fond avec contrôle du son
+    const heroVideo = document.getElementById('heroVideo');
+    const soundControl = document.getElementById('soundControl');
+    const soundIcon = document.getElementById('soundIcon');
+    let isSoundOn = false;
+    
+    if (heroVideo) {
+        // La vidéo démarre MUETTE via JavaScript (pas dans la balise HTML)
+        heroVideo.muted = true;
+        heroVideo.volume = 0.8; // Volume à 80% quand le son sera activé
+        
+        // Démarrer la lecture
+        const playPromise = heroVideo.play();
+        
+        if (playPromise !== undefined) {
+            playPromise.then(() => {
+                console.log('Vidéo de fond démarrée (muette)');
+            }).catch(error => {
+                console.log('Erreur lecture automatique:', error);
+                // Solution de repli : ajouter un overlay de démarrage
+                const heroSection = document.querySelector('.hero');
+                heroSection.addEventListener('click', function startVideo() {
+                    heroVideo.play().catch(e => console.log('Erreur'));
+                    heroSection.removeEventListener('click', startVideo);
+                }, { once: true });
+            });
+        }
+        
+        // Gestion du son avec le bouton
+        soundControl.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (heroVideo) {
+                if (isSoundOn) {
+                    // Désactiver le son
+                    heroVideo.muted = true;
+                    soundIcon.className = 'fas fa-volume-mute';
+                    soundControl.style.background = 'rgba(0, 0, 0, 0.6)';
+                    isSoundOn = false;
+                    console.log('Son désactivé');
+                } else {
+                    // Activer le son
+                    heroVideo.muted = false;
+                    soundIcon.className = 'fas fa-volume-up';
+                    soundControl.style.background = 'rgba(249, 184, 27, 0.8)';
+                    isSoundOn = true;
+                    console.log('Son activé');
+                }
+            }
+        });
+        
+        // Gestion des erreurs de chargement de la vidéo
+        heroVideo.addEventListener('error', (e) => {
+            console.log('Erreur chargement vidéo de fond');
+            heroVideo.style.display = 'none';
+            const heroSection = document.querySelector('.hero');
+            if (heroSection) {
+                heroSection.style.background = 'linear-gradient(135deg, #0f2f1f, #1c583b)';
+            }
+        });
+        
+        // S'assurer que la vidéo tourne en boucle
+        heroVideo.addEventListener('ended', () => {
+            heroVideo.currentTime = 0;
+            heroVideo.play().catch(e => console.log('Replay bloqué'));
+        });
+    }
+
+    // Navbar animation
+    window.addEventListener('scroll', () => {
+        const navbar = document.getElementById('navbar');
+        if (window.scrollY > 100) {
+            navbar.classList.add('visible');
+        } else {
+            navbar.classList.remove('visible');
+        }
+    });
+    document.getElementById('navbar').classList.add('visible');
+
+    // Hero content animation
+    gsap.from(".hero-content", {
+        duration: 1,
+        y: 50,
+        opacity: 0,
+        ease: "power3.out"
+    });
+
+    // Venue card animation
+    gsap.from(".venue-card", {
+        scrollTrigger: {
+            trigger: ".venue-card",
+            start: "top 80%",
+            toggleActions: "play none none reverse"
+        },
+        duration: 0.8,
+        scale: 0.9,
+        opacity: 0,
+        ease: "back.out(0.4)"
+    });
+
+    // Stats section animation
+    gsap.from(".stat-item", {
+        scrollTrigger: {
+            trigger: ".stats-section",
+            start: "top 80%",
+        },
+        duration: 0.5,
+        scale: 0.8,
+        opacity: 0,
+        stagger: 0.1,
+        ease: "back.out"
+    });
+
+    // Video cards animation
+    gsap.from(".video-card", {
+        scrollTrigger: {
+            trigger: ".video-grid",
+            start: "top 80%",
+        },
+        duration: 0.6,
+        y: 30,
+        opacity: 0,
+        stagger: 0.1,
+        ease: "power2.out"
+    });
+
+    // 3 Vidéos
+    const defaultVideos = [
+        { name: "Forum Économie Verte 2024 - Brazzaville", desc: "Moments forts de la 3ème édition : discours inspirants, panels et engagement des jeunes entrepreneurs verts.", tag: "Forum", url: "videos/WhatsApp%20Video%202026-03-31%20at%2011.58.52.mp4" },
+        { name: "Descente du Président dans le village de boulankio", desc: "Rencontre avec les agriculteurs, sensibilisation à l'agroécologie et projets communautaires durables.", tag: "Village", url: "videos/WhatsApp%20Video%202026-03-31%20at%2012.07.10.mp4" },
+        { name: "Colloque sur les énergies renouvelables 2025", desc: "Avec la participation des experts internationaux, solutions solaires et biomasse pour l'Afrique rurale.", tag: "Colloque", url: "videos/WhatsApp%20Video%202026-03-31%20at%2011.59.11.mp4" }
+    ];
+
+    function addVideoToGrid(videoURL, videoName, videoDesc, videoTag) {
+        const grid = document.getElementById('videoGrid');
+        const card = document.createElement('div');
+        card.className = 'video-card';
+        
+        const encodedURL = videoURL.replace(/ /g, '%20');
+        
+        card.innerHTML = `
+            <div class="video-preview">
+                <video preload="metadata" muted playsinline>
+                    <source src="${encodedURL}" type="video/mp4">
+                </video>
+                <div class="play-overlay"><i class="fas fa-play-circle"></i></div>
+            </div>
+            <div class="video-info">
+                <h3>${videoName}</h3>
+                <p>${videoDesc}</p>
+                <span class="video-tag"><i class="fas fa-tag"></i> ${videoTag}</span>
+            </div>
+        `;
+        
+        const previewVideo = card.querySelector('.video-preview video');
+        
+        card.addEventListener('mouseenter', () => {
+            if (previewVideo && previewVideo.readyState >= 2) {
+                previewVideo.play().catch(e => console.log('Preview play blocked'));
+            }
+        });
+        
+        card.addEventListener('mouseleave', () => {
+            if (previewVideo) {
+                previewVideo.pause();
+                previewVideo.currentTime = 0;
+            }
+        });
+        
+        card.addEventListener('click', () => {
+            const modalVideoElem = document.getElementById('modalVideo');
+            modalVideoElem.src = encodedURL;
+            document.getElementById('videoModal').classList.add('active');
+            modalVideoElem.load();
+            modalVideoElem.play().catch(e => console.log("Auto-play blocked in modal"));
+        });
+        
+        grid.appendChild(card);
+    }
+
+    defaultVideos.forEach(vid => {
+        addVideoToGrid(vid.url, vid.name, vid.desc, vid.tag);
+    });
+
+    // Modal vidéo
+    const modal = document.getElementById('videoModal');
+    const modalVideo = document.getElementById('modalVideo');
+    const closeModalBtn = document.getElementById('closeModal');
+    
+    function closeModalFunc() {
+        modal.classList.remove('active');
+        if (modalVideo) {
+            modalVideo.pause();
+            modalVideo.src = '';
+        }
+    }
+    
+    if (closeModalBtn) {
+        closeModalBtn.addEventListener('click', closeModalFunc);
+    }
+    modal.addEventListener('click', (e) => {
+        if(e.target === modal) {
+            closeModalFunc();
+        }
+    });
+
+    // Menu mobile
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    if (menuToggle) {
+        menuToggle.addEventListener('click', () => { 
+            navLinks.classList.toggle('active'); 
+        });
+    }
+    
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const target = document.querySelector(this.getAttribute('href'));
+            if(target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if(navLinks.classList.contains('active')) navLinks.classList.remove('active');
+            }
+        });
+    });
+</script>
+</body>
+</html>
